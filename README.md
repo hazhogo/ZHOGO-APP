@@ -161,6 +161,26 @@ export ZHOGO_KEY_PASS='***'
 ./gradlew :app:assembleRelease
 ```
 
+### Automatic APK builds on GitHub
+
+GitHub Actions is configured in `.github/workflows/android-apk.yml`. Every push
+to `main` or `master` builds a debug APK automatically and publishes it under
+the workflow run's **Artifacts** section as `app-debug.apk`. Pull requests can
+also run the same build, and the workflow can be started manually from the
+**Actions** tab.
+
+To publish the APK directly in a GitHub Release, create and push a version tag:
+
+```bash
+git tag v1.7.1
+git push origin v1.7.1
+```
+
+The workflow then creates a release named `ZHOGO VOICE v1.7.1` and attaches the
+APK automatically. The current workflow builds the public debug variant. A
+release-signed APK requires adding the signing secrets and private core files
+to GitHub Actions; they must never be committed to the repository.
+
 `app/build.gradle` reads the keystore exclusively from environment variables.
 Never commit `*.keystore`, `*.jks`, `local.properties`, or `.env` files —
 they are covered by `.gitignore`.
