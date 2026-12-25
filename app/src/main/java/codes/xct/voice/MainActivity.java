@@ -169,6 +169,12 @@ public class MainActivity extends Activity {
         return d;
     }
 
+    private GradientDrawable panel(int color, float radius) {
+        GradientDrawable d = round(color, radius);
+        d.setStroke(1, Color.parseColor("#1FFFFFFF"));
+        return d;
+    }
+
     private TextView label(String s, float size, int color, boolean bold) {
         TextView v = new TextView(this);
         v.setText(s); v.setTextSize(size); v.setTextColor(color);
@@ -182,10 +188,11 @@ public class MainActivity extends Activity {
         v.setTextColor(primary ? BG : Color.WHITE);
         v.setTextSize(13);
         v.setAllCaps(false);
-        v.setBackground(round(primary ? RED : FIELD, 36));
+        v.setBackground(panel(primary ? RED : FIELD, 28));
         v.setStateListAnimator(null);
         v.setElevation(6);
-        v.setPadding(24, 18, 24, 18);
+        v.setPadding(22, 16, 22, 16);
+        v.setMinHeight(52);
         return v;
     }
 
@@ -214,7 +221,7 @@ public class MainActivity extends Activity {
         v.setHint(hint);
         v.setHintTextColor(MUTED);
         v.setTextColor(Color.WHITE);
-        v.setBackground(round(FIELD, 36));
+        v.setBackground(panel(FIELD, 24));
         v.setPadding(36, 26, 36, 26);
         if (password) v.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         return v;
@@ -230,15 +237,15 @@ public class MainActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(BG);
-        root.setPadding(40, 44, 40, 36);
+        root.setPadding(24, 28, 24, 24);
         root.setLayoutDirection(arabic ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
 
         LinearLayout top = new LinearLayout(this);
         top.setGravity(Gravity.CENTER_VERTICAL);
-        TextView logo = label(Vault.brand() + " ", 24, Color.WHITE, true);
+        TextView logo = label(Vault.brand() + " ", 27, Color.WHITE, true);
         logo.setLetterSpacing(0.1f);
         top.addView(logo);
-        TextView logo2 = label(Vault.voice(), 24, RED, true);
+        TextView logo2 = label(Vault.voice(), 27, RED, true);
         logo2.setLetterSpacing(0.1f);
         top.addView(logo2, lp(1, 0, 0, 0, 0));
         Button lang = btn(arabic ? "EN" : "عربي", false);
@@ -250,8 +257,12 @@ public class MainActivity extends Activity {
         root.addView(top);
         TextView subtitle = label(t("PREMIUM SQUAD COMMS  ·  v1.7", "اتصال الفريق الاحترافي  ·  ZHOGO"), 12, MUTED, false);
         root.addView(subtitle);
+        TextView live = label(t("●  SQUAD NETWORK  ·  READY", "●  شبكة الفريق  ·  جاهزة"), 11, RED, true);
+        live.setPadding(4, 8, 4, 0);
+        root.addView(live);
 
         LinearLayout codeRow = new LinearLayout(this);
+        codeRow.setBackground(panel(CARD, 26));
         codeRow.setPadding(0, 28, 0, 0);
         codeInput = input(t("Team code", "كود الفريق"), false);
         codeInput.setGravity(Gravity.CENTER);
@@ -263,6 +274,7 @@ public class MainActivity extends Activity {
         root.addView(codeRow);
 
         LinearLayout botRow = new LinearLayout(this);
+        botRow.setBackground(panel(CARD, 26));
         botRow.setPadding(0, 16, 0, 0);
         startBtn = iconBtn(botRunning ? t("Stop bot", "إيقاف البوت") : t("Start bot", "تشغيل البوت"), botRunning ? R.drawable.ic_stop : R.drawable.ic_play, !botRunning);
         startBtn.setOnClickListener(v -> { if (botRunning) stopBot(); else startBot(); });
@@ -281,7 +293,7 @@ public class MainActivity extends Activity {
         root.addView(statusView);
 
         chatScroll = new ScrollView(this);
-        chatScroll.setBackground(round(CARD, 40));
+        chatScroll.setBackground(panel(CARD, 28));
         chatScroll.setElevation(4);
         chatView = label(t("Team chat will appear here.", "شات الفريق غادي يظهر هنا."), 15, Color.WHITE, false);
         chatView.setPadding(36, 32, 36, 32);
@@ -301,7 +313,8 @@ public class MainActivity extends Activity {
         root.addView(logScroll, logLp);
 
         LinearLayout sendRow = new LinearLayout(this);
-        sendRow.setPadding(0, 18, 0, 0);
+        sendRow.setBackground(panel(CARD, 26));
+        sendRow.setPadding(14, 14, 14, 0);
         sendRow.setGravity(Gravity.CENTER_VERTICAL);
         wheel = new ChatColors.Wheel(this);
         wheel.setContentDescription(t("Chat color", "لون الكتابة"));
@@ -343,7 +356,8 @@ public class MainActivity extends Activity {
         root.addView(floatRow);
 
         LinearLayout controls = new LinearLayout(this);
-        controls.setPadding(0, 18, 0, 0);
+        controls.setBackground(panel(CARD, 26));
+        controls.setPadding(10, 14, 10, 0);
         hearBtn = controlBtn(muteHear ? t("Hear off", "سماع ✕") : t("Hear on", "سماع ✓"), muteHear ? R.drawable.ic_volume_off : R.drawable.ic_volume, false);
         hearBtn.setOnClickListener(v -> { muteHear = !muteHear; AppState.muteHear = muteHear; AppState.savePrefs(this); AudioBridge.apply(this); if(!AudioBridge.supported()) toast(t("Live audio needs Android 10+", "الصوت الحي يحتاج أندرويد 10+")); build(); });
         controls.addView(hearBtn, lp(1, 0, 0, 10, 0));
@@ -783,37 +797,43 @@ public class MainActivity extends Activity {
     // ---------- intro splash: logo reveal + sting with fade-out ----------
     private void showIntro() {
         final android.widget.FrameLayout overlay = new android.widget.FrameLayout(this);
-        overlay.setBackgroundColor(Color.BLACK);
+        overlay.setBackgroundColor(BG);
         overlay.setClickable(true);
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setGravity(Gravity.CENTER);
+        col.setPadding(40, 40, 40, 40);
+        TextView mark = label("◆", 34, RED, true);
+        mark.setGravity(Gravity.CENTER);
+        mark.setShadowLayer(34f, 0, 0, RED);
         TextView logo = new TextView(this);
         android.text.SpannableString sp = new android.text.SpannableString(Vault.appCaps());
-        sp.setSpan(new android.text.style.ForegroundColorSpan(Color.WHITE), 0, 3, 0);
-        sp.setSpan(new android.text.style.ForegroundColorSpan(RED), 4, 9, 0);
+        sp.setSpan(new android.text.style.ForegroundColorSpan(Color.WHITE), 0, 5, 0);
+        sp.setSpan(new android.text.style.ForegroundColorSpan(RED), 6, 11, 0);
         logo.setText(sp);
-        logo.setTextSize(44);
+        logo.setTextSize(38);
         logo.setTypeface(Typeface.DEFAULT_BOLD);
         logo.setLetterSpacing(0.14f);
         logo.setGravity(Gravity.CENTER);
-        logo.setShadowLayer(28f, 0, 0, RED);
+        logo.setShadowLayer(30f, 0, 0, RED);
         View line = new View(this);
-        line.setBackgroundColor(RED);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(220, 5);
-        lp.gravity = Gravity.CENTER_HORIZONTAL; lp.topMargin = 18; lp.bottomMargin = 18;
-        TextView tag = label(Vault.byline(), 14, Color.GRAY, false);
+        line.setBackground(panel(RED, 8));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(180, 4);
+        lp.gravity = Gravity.CENTER_HORIZONTAL; lp.topMargin = 20; lp.bottomMargin = 18;
+        TextView tag = label(t("SQUAD VOICE  ·  CONNECTED", "صوت الفريق  ·  جاهز للاتصال"), 12, MUTED, true);
         tag.setGravity(Gravity.CENTER);
-        col.addView(logo); col.addView(line, lp); col.addView(tag);
+        col.addView(mark); col.addView(logo); col.addView(line, lp); col.addView(tag);
         overlay.addView(col, new android.widget.FrameLayout.LayoutParams(-1, -1));
         introView = overlay;
         addContentView(overlay, new android.widget.FrameLayout.LayoutParams(-1, -1));
+        mark.setAlpha(0f); mark.setScaleX(0.4f); mark.setScaleY(0.4f);
         logo.setAlpha(0f); logo.setScaleX(0.82f); logo.setScaleY(0.82f);
         tag.setAlpha(0f); line.setScaleX(0f);
+        mark.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(650).start();
         logo.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(900)
-            .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
-        line.animate().scaleX(1f).setStartDelay(450).setDuration(700).start();
-        tag.animate().alpha(1f).setStartDelay(800).setDuration(600).start();
+            .setStartDelay(260).setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
+        line.animate().scaleX(1f).setStartDelay(650).setDuration(700).start();
+        tag.animate().alpha(1f).setStartDelay(1000).setDuration(600).start();
         try {
             introPlayer = android.media.MediaPlayer.create(this, R.raw.intro_sting);
             if (introPlayer != null) { introPlayer.setVolume(0.9f, 0.9f); introPlayer.start(); }

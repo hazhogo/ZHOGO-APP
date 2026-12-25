@@ -72,6 +72,12 @@ public class OverlayService extends Service {
         return d;
     }
 
+    private GradientDrawable panel(int color, float r) {
+        GradientDrawable d = round(color, r);
+        d.setStroke(1, Color.parseColor("#1FFFFFFF"));
+        return d;
+    }
+
     private Button smallBtn(String text, int icon, boolean primary) {
         Button b = new Button(this);
         b.setText(text);
@@ -79,7 +85,7 @@ public class OverlayService extends Service {
         b.setAllCaps(false);
         b.setSingleLine(true);
         b.setTextColor(primary ? Color.parseColor("#080A0D") : Color.WHITE);
-        b.setBackground(round(primary ? RED : Color.parseColor("#CC1A1A1A"), 28));
+        b.setBackground(panel(primary ? RED : Color.parseColor("#CC171D22"), 22));
         if (icon != 0) {
             b.setCompoundDrawablesWithIntrinsicBounds(0, icon, 0, 0);
             b.setCompoundDrawablePadding(2);
@@ -107,7 +113,8 @@ public class OverlayService extends Service {
         b.setTypeface(Typeface.DEFAULT_BOLD);
         b.setTextSize(13);
         b.setGravity(Gravity.CENTER);
-        b.setBackground(round(Color.parseColor("#D900FF88"), 999));
+        b.setText("ZHOGO");
+        b.setBackground(panel(Color.parseColor("#E600FF88"), 999));
         bubble = b;
         bubbleLp = new WindowManager.LayoutParams(150, 150, type(),
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, PixelFormat.TRANSLUCENT);
@@ -121,13 +128,13 @@ public class OverlayService extends Service {
         if (panel != null) { panel.setVisibility(View.VISIBLE); bubble.setVisibility(View.GONE); return; }
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackground(round(BG, 36));
+        root.setBackground(panel(BG, 30));
         root.setPadding(28, 22, 28, 22);
 
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
         TextView title = new TextView(this);
-        title.setText(Vault.appCaps());
+        title.setText("ZHOGO  /  VOICE");
         title.setTextColor(Color.WHITE);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setTextSize(13);
@@ -146,7 +153,7 @@ public class OverlayService extends Service {
         chatSection.setOrientation(LinearLayout.VERTICAL);
         root.addView(chatSection);
         chatScroll = new ScrollView(this);
-        chatScroll.setBackground(round(CARD, 24));
+        chatScroll.setBackground(panel(CARD, 24));
         chatView = new TextView(this);
         chatView.setTextColor(Color.WHITE);
         chatView.setTextSize(12.5f);
