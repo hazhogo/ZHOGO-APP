@@ -16,7 +16,7 @@ final class Vault {
     // Branding (also visible in the app UI / manifest label).
     public static String brand()   { return "ZHOGO"; }
     public static String voice()   { return "VOICE"; }
-    public static String appName() { return "ZHOGO Voice"; }
+    public static String appName() { return "ZHOGO VOICE"; }
     public static String appCaps() { return "ZHOGO VOICE"; }
     public static String byline()  { return "Gaming voice companion"; }
     public static String footer()  { return "ZHOGO \u00B7 VOICE"; }
